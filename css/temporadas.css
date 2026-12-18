@@ -37,3 +37,17 @@ section article p {
 main section:last-child {
     margin-bottom: 60px;
 }
+.imagen-temporada {
+    width: 100%;
+    max-width: 850px;
+    height: 350px;
+    object-fit: contain;
+    display: block;
+    margin: 25px auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+.imagen-temporada:hover {
+    transform: scale(1.02);
+}
