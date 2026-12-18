@@ -33,3 +33,24 @@ section p {
 main section:last-child {
     margin-bottom: 60px;
 }
+main section img {
+    width: 300px;
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    margin: 25px auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+}
+
+main section img:hover {
+    transform: scale(1.02);
+}
+
+@media (max-width: 768px) {
+    main section img {
+        width: 100%;
+        height: 200px;
+    }
+}
