@@ -59,18 +59,20 @@ main section:last-child {
 
 .multimedia iframe {
     width: 100%;
-    border: 3px solid #BF8892;
-    border-radius: 10px;
     display: block;
 }
 
 .multimedia .trailer iframe {
+    border: 3px solid #BF8892;
+    border-radius: 10px;
     aspect-ratio: 16 / 9;
     height: auto;
 }
 
 .multimedia .musica iframe {
-    height: 250px;
+    border: none;
+    border-radius: 10px;
+    height: 352px;
 }
 
 @media (max-width: 768px) {
@@ -83,24 +85,16 @@ main section:last-child {
         width: 100%;
     }
 }
-.multimedia .musica iframe {
-    height: 250px;
-}
 
-.multimedia .musica {
-    padding-top: 80px;
-}
 .multimedia .musica {
     padding-top: 0;
     margin-top: 0;
-    
 }
 
 .multimedia .musica h3 {
     margin-top: 0;
-    position: static;
-    top: 4px;
 }
+
 .multimedia .trailer h2,
 .multimedia .musica h3 {
     margin-top: 0;
