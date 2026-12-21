@@ -2,66 +2,28 @@
 
 main {
     padding: 40px;
-    background-color: #F8F3F0;
+    background-color: var(--color-fondo);
 }
 
 
-/* TÍTULO PRINCIPAL */
+/* TÍTULOS */
 
 main h1 {
-    color: #263849;
+    color: var(--color-titulos);
     font-size: 60px;
     text-align: center;
     margin-bottom: 30px;
 }
 
-
-/*  SUBTÍTULOS */
-
-section h2 {
-    color: #591931;
+.personajes h2 {
+    color: var(--color-vino);
     text-align: center;
     margin-bottom: 25px;
+    flex-basis: 100%;
 }
 
 
 /* TARJETAS DE PERSONAJES */
-
-article {
-    background-color: white;
-    padding: 20px;
-    margin: 20px;
-    text-align: center;
-    border: 2px solid #BF8892;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-article:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 8px 20px rgba(89, 25, 49, 0.20);
-}
-
-article h3 {
-    color: #591931;
-    margin-bottom: 15px;
-}
-
-article p {
-    color: #591931;
-    margin-top: 15px;
-}
-
-
-/*  IMÁGENES */
-
-article img {
-    width: 250px;
-    max-width: 100%;
-    height: auto;
-}
-
-
-/* GALERÍA DE PERSONAJES */
 
 .personajes {
     display: flex;
@@ -70,24 +32,49 @@ article img {
     gap: 30px;
 }
 
-.personajes h2 {
-    flex-basis: 100%;
-    text-align: center;
-}
-
 .personajes article {
     width: 300px;
+    background-color: var(--color-blanco);
+    padding: 20px;
+    margin: 20px;
+    text-align: center;
+    border: 2px solid var(--color-rosa);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.personajes article:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(89, 25, 49, 0.20);
+}
+
+.personajes article h3 {
+    color: var(--color-vino);
+    margin-bottom: 15px;
+}
+
+.personajes article p {
+    color: var(--color-vino);
+    margin-top: 15px;
+}
+
+
+/* IMÁGENES */
+
+.personajes article img {
+    width: 250px;
+    max-width: 100%;
+    height: auto;
 }
 
 
 /* ESPACIADO */
 
-main section:last-child {
+main .personajes {
     margin-bottom: 60px;
 }
 
 
-/* RESPONSIVE */
+/* DISEÑO RESPONSIVE */
 
 @media screen and (max-width: 768px) {
 
@@ -102,7 +89,6 @@ main section:last-child {
     }
 
     .personajes {
-        display: flex;
         flex-direction: column;
         align-items: center;
         width: 100%;
@@ -115,10 +101,8 @@ main section:last-child {
         margin: 0;
     }
 
-    article img {
+    .personajes article img {
         width: 100%;
         max-width: 250px;
-        height: auto;
     }
-
 }
