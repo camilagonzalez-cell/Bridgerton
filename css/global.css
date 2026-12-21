@@ -248,3 +248,156 @@ main p {
         font-size: 16px;
     }
 }
+
+/* FUNCIONALIDADES JAVASCRIPT */
+
+/* MENÚ HAMBURGUESA ANIMADO */
+
+.nav-links {
+    transition: background-color 0.4s ease;
+}
+
+nav.menu-abierto .nav-links {
+    background-color: #3D1023;
+}
+
+
+/* ANIMACIONES AL HACER SCROLL */
+
+.aparecer-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.aparecer-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* MENSAJE DE BIENVENIDA */
+
+.bienvenida {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(35, 12, 23, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.bienvenida-contenido {
+    background-color: var(--color-fondo);
+    border: 2px solid var(--color-rosa);
+    padding: 35px;
+    max-width: 450px;
+    text-align: center;
+    animation: aparecer 0.8s ease;
+}
+
+.bienvenida-contenido h2 {
+    color: var(--color-vino);
+    margin-bottom: 15px;
+}
+
+.bienvenida-contenido p {
+    margin-bottom: 20px;
+}
+
+.bienvenida-contenido button {
+    background-color: var(--color-vino);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+
+/* MENSAJE DE LADY WHISTLEDOWN */
+
+.mensaje-lady {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    max-width: 320px;
+    background-color: var(--color-vino);
+    color: white;
+    padding: 20px;
+    border: 2px solid var(--color-rosa);
+    z-index: 1500;
+    animation: aparecer 0.7s ease;
+}
+
+.mensaje-lady p {
+    color: white;
+    font-size: 14px;
+}
+
+.mensaje-lady button {
+    margin-top: 10px;
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+
+/* FECHA Y HORA */
+
+.reloj-bridgerton {
+    text-align: center;
+    color: var(--color-vino);
+    font-size: 15px;
+    padding: 12px;
+    letter-spacing: 1px;
+}
+
+
+/* BOTÓN VOLVER ARRIBA */
+
+.volver-arriba {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    background-color: var(--color-vino);
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    display: none;
+    z-index: 1000;
+}
+
+.volver-arriba.visible {
+    display: block;
+}
+
+
+/* AJUSTES PARA CELULARES */
+
+@media screen and (max-width: 768px) {
+
+    .bienvenida-contenido {
+        padding: 25px;
+    }
+
+    .mensaje-lady {
+        right: 15px;
+        bottom: 15px;
+        max-width: 270px;
+    }
+
+    .volver-arriba {
+        left: 15px;
+        bottom: 15px;
+    }
+
+}
