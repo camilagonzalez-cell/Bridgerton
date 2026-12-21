@@ -1,8 +1,13 @@
+/* CONTENIDO PRINCIPAL */
+
 main {
     width: 90%;
     max-width: 1200px;
     margin: 50px auto;
 }
+
+
+/* TÍTULO PRINCIPAL */
 
 h1 {
     text-align: center;
@@ -11,12 +16,18 @@ h1 {
     margin-bottom: 50px;
 }
 
+
+/* SECCIONES DE TEMPORADAS */
+
 main section {
     background-color: #FFFFFF;
     border: 2px solid #BF8892;
     padding: 30px;
     margin-bottom: 40px;
 }
+
+
+/* EPISODIOS */
 
 section article {
     padding: 15px;
@@ -34,9 +45,9 @@ section article p {
     line-height: 1.6;
 }
 
-main section:last-child {
-    margin-bottom: 60px;
-}
+
+/* IMÁGENES */
+
 .imagen-temporada {
     width: 100%;
     max-width: 850px;
@@ -50,4 +61,60 @@ main section:last-child {
 
 .imagen-temporada:hover {
     transform: scale(1.02);
+}
+
+
+/* ESPACIADO */
+
+main section:last-child {
+    margin-bottom: 60px;
+}
+
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    main {
+        width: 100%;
+        margin: 25px auto;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+        margin-bottom: 25px;
+    }
+
+    main section {
+        width: 100%;
+        padding: 20px 15px;
+        margin-bottom: 25px;
+    }
+
+    main section h2 {
+        font-size: 24px;
+    }
+
+    .imagen-temporada {
+        width: 100%;
+        height: auto;
+        max-height: 250px;
+        object-fit: contain;
+        margin: 20px auto;
+    }
+
+    section article {
+        padding: 12px 5px;
+        margin-top: 15px;
+    }
+
+    section article h3 {
+        font-size: 18px;
+    }
+
+    section article p {
+        font-size: 15px;
+    }
+
 }
