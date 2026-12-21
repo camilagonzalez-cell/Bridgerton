@@ -9,26 +9,36 @@
     <link rel="stylesheet" href="./css/global.css">
     <link rel="stylesheet" href="./css/index.css">
     <link rel="icon" type="image/png" href="./Img/logo.png">
+    <link rel="stylesheet" href="./css/responsive.css">
 </head>
 
 <body>
  <!-- ENCABEZADO Y NAVEGACIÓN -->
-    <header>
+   <!-- ENCABEZADO Y NAVEGACIÓN -->
+<header>
 
-        <nav>
-            <a href="./index.html">
-                <img class="logo" src="./Img/logo.png" alt="Logo de Bridgerton">
-            </a>
+    <nav>
+        <a href="./index.html">
+            <img class="logo" src="./Img/logo.png" alt="Logo de Bridgerton">
+        </a>
 
+        <input type="checkbox" id="menu-toggle">
+
+        <label for="menu-toggle" class="menu-icon">
+            ☰
+        </label>
+
+        <div class="nav-links">
             <a href="./index.html">HOME</a>
             <a href="./pages/sinapsis.html">SOBRE LA SERIE</a>
             <a href="./pages/personajes.html">ELENCO Y PERSONAJES</a>
             <a href="./pages/temporadas.html">TEMPORADAS Y EPISODIOS</a>
             <a href="./pages/eventos.html">EVENTOS Y CURIOSIDADES</a>
             <a href="./pages/contacto.html">CONTACTO</a>
-        </nav>
+        </div>
+    </nav>
 
-    </header>
+</header>
 
    <!-- IMAGEN PRINCIPAL -->
     <header class="portada">
@@ -71,11 +81,13 @@
 
         <p>Descubrí el romance, los bailes y los secretos de la alta sociedad londinense.</p>
 
-        <iframe
-            src="https://www.youtube.com/embed/15KK0jSfDgE"
-            title="Tráiler oficial de Bridgerton"
-            allowfullscreen>
-        </iframe>
+     <iframe
+    src="https://www.youtube.com/embed/15KK0jSfDgE?playsinline=1"
+    title="Tráiler oficial de Bridgerton"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+</iframe>
     </div>
 
     <div class="musica">
@@ -83,14 +95,12 @@
 
         <p>Disfrutá de la música que acompaña las historias de amor de la alta sociedad londinense.</p>
 
-        <iframe
-            src="https://open.spotify.com/embed/playlist/37i9dQZF1DX5Hl0iWtr5b3"
-            width="100%"
-            height="352px;"
-            title="Música de Bridgerton"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy">
-        </iframe>
+      <iframe
+       src="https://open.spotify.com/embed/playlist/37i9dQZF1DX5Hl0iWtr5b3"
+       title="Música de Bridgerton"
+       allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      loading="lazy">
+</iframe>
     </div>
 
 </section>
