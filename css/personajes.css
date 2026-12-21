@@ -1,11 +1,4 @@
-article img {
-    width: 250px;
-    height: auto;
-}
-main{
-padding: 40px;
-    background-color: #F8F3F0;
-}
+/* TÍTULO PRINCIPAL */
 
 main h1 {
     color: #263849;
@@ -13,11 +6,18 @@ main h1 {
     text-align: center;
     margin-bottom: 30px;
 }
+
+
+/*  SUBTÍTULOS */
+
 section h2 {
     color: #591931;
     text-align: center;
     margin-bottom: 25px;
 }
+
+
+/* TARJETAS DE PERSONAJES */
 
 article {
     background-color: white;
@@ -43,6 +43,18 @@ article p {
     margin-top: 15px;
 }
 
+
+/*  IMÁGENES */
+
+article img {
+    width: 250px;
+    max-width: 100%;
+    height: auto;
+}
+
+
+/* GALERÍA DE PERSONAJES */
+
 .personajes {
     display: flex;
     flex-wrap: wrap;
@@ -59,10 +71,15 @@ article p {
     width: 300px;
 }
 
+
+/* ESPACIADO */
+
 main section:last-child {
     margin-bottom: 60px;
 }
-/* RESPONSIVE PERSONAJES */
+
+
+/* RESPONSIVE */
 
 @media screen and (max-width: 768px) {
 
@@ -94,10 +111,6 @@ main section:last-child {
         width: 100%;
         max-width: 250px;
         height: auto;
-    }
-
-    article {
-        box-sizing: border-box;
     }
 
 }
