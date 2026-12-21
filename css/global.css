@@ -1,6 +1,19 @@
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+}
+
 body {
-    background-color: #f8f3f0;  /*FONDO*/
-    color: #591931;  /*TEXTO*/ 
+    width: 100%;
+    background-color: #f8f3f0;
+    color: #591931;
     font-family: Georgia, 'Times New Roman', Times, serif;
     line-height: 1.7;
 }
@@ -10,26 +23,70 @@ a {
     text-decoration: none;
 }
 
-*{
-   margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+img {
+    max-width: 100%;
 }
-nav a {
+
+
+/* NAVEGACIÓN */
+
+nav {
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 30px;
+    background-color: #591931;
+    position: relative;
+}
+
+nav > a {
+    margin: 0;
+    flex-shrink: 0;
+}
+
+nav .logo {
+    width: 190px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+}
+
+.nav-links a {
     color: #f8f3f0;
     text-decoration: none;
-    margin: 0 20px;
-    font-size: 17px;
+    margin: 0 10px;
+    font-size: 15px;
     display: inline-block;
     transition: color 0.3s ease, transform 0.3s ease;
 }
 
-nav a:hover {
+.nav-links a:hover {
     color: #bf8892;
     transform: translateY(-3px);
 }
 
-/* FOOTER */
+
+/*  MENÚ HAMBURGUESA */
+
+#menu-toggle {
+    display: none;
+}
+
+.menu-icon {
+    display: none;
+}
+
+
+/*  FOOTER */
 
 .pie-pagina {
     width: 100%;
@@ -71,23 +128,8 @@ nav a:hover {
     margin-bottom: 3px;
 }
 
-nav{
-height: 80px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 10px 40px;
-    background-color: #591931;
-}
 
-nav .logo{
-  width: 190px;
-    height: auto;
-    object-fit: contain;
-
-} 
-
-/* Animación de aparición de títulos */
+/* ANIMACIÓN DE TÍTULOS */
 
 main h1 {
     animation: aparecer 1s ease;
@@ -105,8 +147,88 @@ main h1 {
     }
 }
 
+
+/* PÁRRAFOS GENERALES */
+
 main p {
     color: #591931;
     font-size: 18px;
+}
+
+
+/* RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    /* NAVEGACIÓN */
+
+    nav {
+        min-height: 75px;
+        padding: 10px 20px;
+        justify-content: space-between;
+    }
+
+    nav .logo {
+        width: 150px;
+    }
+
+    .menu-icon {
+        display: block;
+        font-size: 32px;
+        color: white;
+        cursor: pointer;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: #591931;
+        z-index: 1000;
+        padding: 15px 0;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 12px;
+        margin: 0;
+    }
+
+    #menu-toggle:checked ~ .nav-links {
+        display: flex;
+    }
+
+
+    /* FOOTER */
+
+    .pie-pagina {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 30px 15px;
+        gap: 20px;
+    }
+
+    .footer-enlaces {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .footer-creditos {
+        width: 100%;
+    }
+
+    /* PÁRRAFOS */
+
+    main p {
+        font-size: 16px;
+    }
 }
    
