@@ -24,28 +24,32 @@ const elementos = document.querySelectorAll(
     "main h1, main h2, main p, main img, main article"
 );
 
-elementos.forEach(function (elemento) {
-    elemento.classList.add("aparecer-scroll");
-});
+if ("IntersectionObserver" in window) {
 
-const observador = new IntersectionObserver(function (entradas) {
-
-    entradas.forEach(function (entrada) {
-
-        if (entrada.isIntersecting) {
-            entrada.target.classList.add("visible");
-            observador.unobserve(entrada.target);
-        }
-
+    elementos.forEach(function (elemento) {
+        elemento.classList.add("aparecer-scroll");
     });
 
-}, {
-    threshold: 0.15
-});
+    const observador = new IntersectionObserver(function (entradas) {
 
-elementos.forEach(function (elemento) {
-    observador.observe(elemento);
-});
+        entradas.forEach(function (entrada) {
+
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add("visible");
+                observador.unobserve(entrada.target);
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    elementos.forEach(function (elemento) {
+        observador.observe(elemento);
+    });
+
+} 
 
 
 // BOTÓN VOLVER ARRIBA //
@@ -78,96 +82,111 @@ botonArriba.addEventListener("click", function () {
 });
 
 
-// MENSAJE DE BIENVENIDA //
+// DETECTAR PÁGINA HOME //
 
-const bienvenida = document.createElement("div");
-
-bienvenida.classList.add("bienvenida");
-
-bienvenida.innerHTML = `
-    <div class="bienvenida-contenido">
-        <h2>¡Bienvenida!</h2>
-
-        <p>
-            Bienvenida a la temporada social de Londres.
-            Descubrí los secretos, romances y acontecimientos
-            de la alta sociedad.
-        </p>
-
-        <button id="cerrar-bienvenida">
-            Ingresar
-        </button>
-    </div>
-`;
-
-document.body.appendChild(bienvenida);
-
-document.getElementById("cerrar-bienvenida").addEventListener("click", function () {
-    bienvenida.remove();
-});
+const esHome =
+    window.location.pathname.endsWith("/index.html") ||
+    window.location.pathname.endsWith("/") ||
+    window.location.pathname === "";
 
 
-// MENSAJE DE LADY WHISTLEDOWN //
 
-setTimeout(function () {
+// FUNCIONES EXCLUSIVAS DE HOME //
 
-    const mensajeLady = document.createElement("div");
+if (esHome) {
 
-    mensajeLady.classList.add("mensaje-lady");
+    // MENSAJE DE BIENVENIDA //
 
-    mensajeLady.innerHTML = `
-        <p><strong>Lady Whistledown informa:</strong></p>
+    const bienvenida = document.createElement("div");
 
-        <p>
-            Querido y gentil lector, siempre hay secretos
-            esperando ser descubiertos...
-        </p>
+    bienvenida.classList.add("bienvenida");
 
-        <button id="cerrar-lady">Cerrar</button>
+    bienvenida.innerHTML = `
+        <div class="bienvenida-contenido">
+            <h2>¡Bienvenida!</h2>
+
+            <p>
+                Bienvenida a la temporada social de Londres.
+                Descubrí los secretos, romances y acontecimientos
+                de la alta sociedad.
+            </p>
+
+            <button id="cerrar-bienvenida">
+                Ingresar
+            </button>
+        </div>
     `;
 
-    document.body.appendChild(mensajeLady);
+    document.body.appendChild(bienvenida);
 
-    document.getElementById("cerrar-lady").addEventListener("click", function () {
-        mensajeLady.remove();
+    document.getElementById("cerrar-bienvenida").addEventListener("click", function () {
+        bienvenida.remove();
     });
 
-}, 5000);
+
+    // MENSAJE DE LADY WHISTLEDOWN //
+ 
+    setTimeout(function () {
+
+        const mensajeLady = document.createElement("div");
+
+        mensajeLady.classList.add("mensaje-lady");
+
+        mensajeLady.innerHTML = `
+            <p><strong>Lady Whistledown informa:</strong></p>
+
+            <p>
+                Querido y gentil lector, siempre hay secretos
+                esperando ser descubiertos...
+            </p>
+
+            <button id="cerrar-lady">Cerrar</button>
+        `;
+
+        document.body.appendChild(mensajeLady);
+
+        document.getElementById("cerrar-lady").addEventListener("click", function () {
+            mensajeLady.remove();
+        });
+
+    }, 5000);
 
 
-// FECHA Y HORA //
+    // FECHA Y HORA //
 
-const reloj = document.createElement("div");
+    const reloj = document.createElement("div");
 
-reloj.classList.add("reloj-bridgerton");
+    reloj.classList.add("reloj-bridgerton");
 
-const header = document.querySelector("header");
+    const header = document.querySelector("header");
 
-if (header) {
-    header.after(reloj);
+    if (header) {
+        header.after(reloj);
+    }
+
+    function actualizarReloj() {
+
+        const ahora = new Date();
+
+        const fecha = ahora.toLocaleDateString("es-AR", {
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+
+        const hora = ahora.toLocaleTimeString("es-AR", {
+            hour: "2-digit",
+            minute: "2-digit",
+            second: "2-digit"
+        });
+
+        reloj.textContent = fecha + " | " + hora;
+
+    }
+
+    actualizarReloj();
+
+    setInterval(actualizarReloj, 1000);
+
 }
-
-function actualizarReloj() {
-
-    const ahora = new Date();
-
-    const fecha = ahora.toLocaleDateString("es-AR", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-    });
-
-    const hora = ahora.toLocaleTimeString("es-AR", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-    });
-
-    reloj.textContent = fecha + " | " + hora;
-
-}
-
-actualizarReloj();
-
-setInterval(actualizarReloj, 1000);
