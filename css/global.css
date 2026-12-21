@@ -1,4 +1,18 @@
-/*  CONFIGURACIÓN GENERAL */
+/* VARIABLES GENERALES */
+
+:root {
+    --color-vino: #591931;
+    --color-marron: #732E06;
+    --color-rosa: #BF8892;
+    --color-fondo: #F8F3F0;
+    --color-blanco: #FFFFFF;
+    --color-titulos: #263849;
+
+    --fuente-principal: Georgia, 'Times New Roman', Times, serif;
+}
+
+
+/* CONFIGURACIÓN GENERAL */
 
 * {
     margin: 0;
@@ -6,26 +20,24 @@
     box-sizing: border-box;
 }
 
-html {
+html,
+body {
     width: 100%;
 }
 
 body {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    background-color: #f8f3f0;
-    color: #591931;
-    font-family: Georgia, 'Times New Roman', Times, serif;
+    background-color: var(--color-fondo);
+    color: var(--color-vino);
+    font-family: var(--fuente-principal);
     line-height: 1.7;
 }
+
 header {
-    margin: 0;
-    padding: 0;
     width: 100%;
 }
+
 a {
-    color: #591931;
+    color: var(--color-vino);
     text-decoration: none;
 }
 
@@ -34,7 +46,7 @@ img {
 }
 
 
-/*  NAVEGACIÓN */
+/* NAVEGACIÓN */
 
 nav {
     width: 100%;
@@ -43,12 +55,11 @@ nav {
     align-items: center;
     justify-content: space-between;
     padding: 10px 30px;
-    background-color: #591931;
+    background-color: var(--color-vino);
     position: relative;
 }
 
 nav > a {
-    margin: 0;
     flex-shrink: 0;
 }
 
@@ -67,8 +78,7 @@ nav .logo {
 }
 
 .nav-links a {
-    color: #f8f3f0;
-    text-decoration: none;
+    color: var(--color-fondo);
     margin: 0 10px;
     font-size: 15px;
     display: inline-block;
@@ -76,7 +86,7 @@ nav .logo {
 }
 
 .nav-links a:hover {
-    color: #bf8892;
+    color: var(--color-rosa);
     transform: translateY(-3px);
 }
 
@@ -97,7 +107,7 @@ nav .logo {
 .pie-pagina {
     width: 100%;
     min-height: 100px;
-    background-color: #732E06;
+    background-color: var(--color-marron);
     padding: 15px 30px;
     display: flex;
     align-items: center;
@@ -105,7 +115,7 @@ nav .logo {
     gap: 15px;
 }
 
-.pie-pagina .footer-logo img {
+.footer-logo img {
     width: 90px;
     height: 55px;
     object-fit: contain;
@@ -120,7 +130,7 @@ nav .logo {
 }
 
 .footer-enlaces a {
-    color: white;
+    color: var(--color-blanco);
     font-size: 13px;
 }
 
@@ -129,17 +139,25 @@ nav .logo {
 }
 
 .footer-creditos p {
-    color: white;
+    color: var(--color-blanco);
     font-size: 11px;
     margin-bottom: 3px;
 }
 
 
-/* ANIMACIÓN DE TÍTULOS */
+/* CONTENIDO GENERAL */
 
 main h1 {
     animation: aparecer 1s ease;
 }
+
+main p {
+    color: var(--color-vino);
+    font-size: 18px;
+}
+
+
+/* ANIMACIONES */
 
 @keyframes aparecer {
     from {
@@ -154,15 +172,7 @@ main h1 {
 }
 
 
-/* PÁRRAFOS GENERALES */
-
-main p {
-    color: #591931;
-    font-size: 18px;
-}
-
-
-/* RESPONSIVE */
+/* DISEÑO RESPONSIVE */
 
 @media screen and (max-width: 768px) {
 
@@ -170,8 +180,8 @@ main p {
 
     nav {
         min-height: 75px;
+        height: auto;
         padding: 10px 20px;
-        justify-content: space-between;
     }
 
     nav .logo {
@@ -181,7 +191,7 @@ main p {
     .menu-icon {
         display: block;
         font-size: 32px;
-        color: white;
+        color: var(--color-blanco);
         cursor: pointer;
     }
 
@@ -193,7 +203,7 @@ main p {
         top: 100%;
         left: 0;
         width: 100%;
-        background-color: #591931;
+        background-color: var(--color-vino);
         z-index: 1000;
         padding: 15px 0;
     }
@@ -231,7 +241,8 @@ main p {
         width: 100%;
     }
 
-    /* PÁRRAFOS */
+
+    /* TEXTOS */
 
     main p {
         font-size: 16px;
