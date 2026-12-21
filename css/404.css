@@ -1,39 +1,49 @@
+/* CONTENIDO PRINCIPAL */
+
 main {
     width: 90%;
     max-width: 1100px;
     margin: 70px auto;
 }
 
+
+/* PÁGINA DE ERROR */
+
 .error {
-    background-color: white;
-    border: 2px solid #BF8892;
+    background-color: var(--color-blanco);
+    border: 2px solid var(--color-rosa);
     padding: 60px 40px;
     text-align: center;
 }
 
+
+/* TÍTULOS Y TEXTO */
+
 .error h1 {
-    color: #263849;
+    color: var(--color-titulos);
     font-size: 90px;
     margin-bottom: 15px;
 }
 
 .error h2 {
-    color: #591931;
+    color: var(--color-vino);
     font-size: 35px;
     margin-bottom: 25px;
 }
 
 .error p {
-    color: #591931;
+    color: var(--color-vino);
     font-size: 20px;
     margin-bottom: 20px;
 }
 
+
+/* BOTÓN */
+
 .error a {
     display: inline-block;
-    background-color: #591931;
-    color: white;
-    text-decoration: none;
+    background-color: var(--color-vino);
+    color: var(--color-blanco);
     padding: 15px 35px;
     margin-top: 20px;
     font-size: 18px;
@@ -44,7 +54,8 @@ main {
     background-color: #8C4F04;
 }
 
-/* RESPONSIVE */
+
+/* DISEÑO RESPONSIVE */
 
 @media screen and (max-width: 768px) {
 
